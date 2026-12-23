@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #16865B;
+  --color-primary-deep: #105C40;
+  --color-primary-light: #E8F5EC;
+  --color-surface: #FFFFFF;
+  --color-canvas: #F7F9F6;
+  --color-ink: #182B22;
+  --color-ink-secondary: #718078;
+  --color-border: #E4EAE5;
+  --color-accent: #F2A65A;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F7F9F6;
+    color: #182B22;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+.foodloop-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E4EAE5;
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 3px rgba(24, 43, 34, 0.04), 0 4px 14px rgba(24, 43, 34, 0.03);
+  transition: box-shadow 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.foodloop-card-hover:hover {
+  border-color: #CFE0D4;
+  box-shadow: 0 8px 24px rgba(16, 92, 64, 0.08);
+}
+
+.foodloop-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid #E4EAE5;
+  background-color: #FFFFFF;
+  color: #182B22;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.foodloop-input:focus {
+  outline: none;
+  border-color: #16865B;
+  box-shadow: 0 0 0 3px rgba(22, 134, 91, 0.14);
+}
+
+/* Ensure Leaflet map tiles & controls behave neatly inside Tailwind layouts */
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 10;
+}
